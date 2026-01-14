@@ -130,6 +130,14 @@ function scrollToSection(sectionId) {
     */
 
     const projects = [
+            {
+            image: 'resource/project-images/pneumonia/photo.jpg',
+            headline: 'Cloud Deployed Resume Optimization (langchain + Streamlit + EC2) ',
+            highlights: ['Langchain','Prompt Engineering','Generative AI','MLOps deployed', 'Streamlit' ],
+            readme: 'https://github.com/ChakshuGrover225/resume_optimizer_using_FASTAPI_Streamlit',
+            description: 'Fully Deployed Stateless API to Parse, and generate optimisation focussed insights based on resume - Job description comparison, over a streamlit Dashboard. Used EC2 to deploy the Solution. Link for Demo: <ENTER-MY-EC2-DEMO-LINK>'
+        },
+                
         {
             image: 'resource/project-images/pneumonia/photo.jpg',
             headline: 'Correlation Analysis between Pneumonia and Covid-19 Image Feature using Chest X-Rays',
