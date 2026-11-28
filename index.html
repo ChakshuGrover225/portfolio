@@ -1,109 +1,583 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chakshu Grover — Applied AI Engineer</title>
+  <meta name="description" content="Chakshu Grover: Applied AI Engineer and Data Scientist building production LLM systems (RAG pipelines, AI copilots and agentic workflows) for financial services, CRM and manufacturing.">
+  <meta name="theme-color" content="#F5F3EE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chakshu Grover — Applied AI Engineer">
+  <meta property="og:description" content="I build LLM systems that hold up in production: RAG pipelines, AI copilots and agentic workflows.">
+  <meta property="og:image" content="https://chakshugrover225.github.io/portfolio/resource/profile_picture.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141412'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23F5F3EE' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-
-    <title>My Portfolio</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="chat-config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body onload="zoom()"> 
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Chakshu Grover, back to top">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span class="brand-name">Chakshu Grover</span>
+      </a>
 
-    <!-- Navbar -->
-    <div class="navbar">
-        
-        
-        <div class="menu">
-            <button onclick="scrollToSection('about')">About Me</button>
-            <button onclick="scrollToSection('skills')">Skills</button>
-            <button onclick="scrollToSection('projects')">Projects</button>
-            <button onclick="scrollToSection('publications')">Publication</button>
-            <button onclick="scrollToSection('contact')">Contact</button>
-            <button onclick="scrollToSection('resume')">Resume</button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#bring">What I Bring</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#ask" class="nav-ask">Ask Me</a></li>
+        </ul>
+        <a class="btn btn-small btn-primary" href="#contact">Get in touch</a>
+      </div>
+
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bar bar-1" d="M4 8h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="bar bar-2" d="M4 16h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero container" id="top">
+      <div class="hero-text">
+        <p class="eyebrow" data-reveal><span class="dot" aria-hidden="true"></span>Applied AI Engineer · Applied Data Scientist</p>
+        <h1 class="hero-title" data-reveal>I build LLM systems that hold up in <em>production</em>.</h1>
+        <p class="hero-lede" data-reveal>
+          I'm Chakshu Grover, based in Mumbai. I have 3+ years in applied ML and data engineering, and for the last
+          2+ I've been shipping LLM systems for financial services, CRM and manufacturing clients: RAG pipelines,
+          AI copilots and agentic workflows, with evaluation and human-in-the-loop controls built in.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-primary" href="#projects">
+            View projects
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:career.chakshugrover@gmail.com">Email me</a>
         </div>
-    </div>
+        <ul class="hero-links" data-reveal>
+          <li>
+            <a href="https://www.linkedin.com/in/chakshugr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/chakshugrover225" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-1.97c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li class="hero-loc">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            Mumbai, India
+          </li>
+        </ul>
+      </div>
 
+      <figure class="hero-portrait" data-reveal>
+        <img src="resource/profile_picture.png" alt="Portrait of Chakshu Grover" width="880" height="1184" fetchpriority="high">
+        <figcaption>
+          <span>Senior Analyst, AI &amp; Data</span>
+          <span>Capgemini</span>
+        </figcaption>
+      </figure>
+    </section>
 
+    <section class="stats container" aria-label="Highlights">
+      <ul class="stats-grid" data-reveal>
+        <li>
+          <span class="stat-num">2+ yrs</span>
+          <span class="stat-label">Building LLM systems that run in production</span>
+        </li>
+        <li>
+          <span class="stat-num">200K+</span>
+          <span class="stat-label">CRM accounts covered by a RAG assistant I built</span>
+        </li>
+        <li>
+          <span class="stat-num">700 → 5K</span>
+          <span class="stat-label">KYC documents processed per day after I scaled the pipeline</span>
+        </li>
+        <li>
+          <span class="stat-num">€2.5M</span>
+          <span class="stat-label">Contract retained after a 700K+ record migration I led</span>
+        </li>
+      </ul>
 
+      <div class="cert-feature" data-reveal>
+        <div class="cert-intro">
+          <p class="cert-kicker">Achievement</p>
+          <p class="cert-headline">Certified by <em>Anthropic</em></p>
+        </div>
+        <div class="cert-badge">
+          <svg class="cert-seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2.6"/><circle cx="20" cy="20" r="13" fill="currentColor" opacity=".14"/><path d="M14.5 20.5l3.8 3.8 7.4-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <p class="cert-name">Claude Certified Architect</p>
+            <p class="cert-code">Professional · CCAR-P</p>
+          </div>
+        </div>
+        <div class="cert-badge">
+          <svg class="cert-seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2.6"/><circle cx="20" cy="20" r="13" fill="currentColor" opacity=".14"/><path d="M14.5 20.5l3.8 3.8 7.4-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <p class="cert-name">Claude Certified Developer</p>
+            <p class="cert-code">Foundations · CCDV-F</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ============ 01 What I Bring ============ -->
+    <section class="section" id="bring" aria-labelledby="bring-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index"><span>01</span>What I Bring</p>
+          <h2 id="bring-title">Ownership of applied AI from the <em>business problem</em> to the monitored deployment.</h2>
+          <p class="section-sub">
+            I work across the stack: LLM systems, the data that feeds them, and the enterprise platforms they run in.
+            I stay with the work after it's built, through user acceptance and into production, and I talk to stakeholders directly.
+          </p>
+        </header>
 
+        <ol class="lifecycle" aria-label="How I deliver" data-reveal-group>
+          <li>
+            <span class="step-num">01</span>
+            <h3>Understand</h3>
+            <p>Dig into the business problem and agree on an outcome we can measure.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Architect</h3>
+            <p>Pick the simplest design that is feasible, compliant and affordable.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Build</h3>
+            <p>Production Python: APIs, pipelines, agents and the harness around them.</p>
+          </li>
+          <li>
+            <span class="step-num">04</span>
+            <h3>Evaluate</h3>
+            <p>Eval sets for groundedness, accuracy and cost before anything ships.</p>
+          </li>
+          <li>
+            <span class="step-num">05</span>
+            <h3>Deploy &amp; UAT</h3>
+            <p>Ship it and run user acceptance directly with stakeholders.</p>
+          </li>
+          <li>
+            <span class="step-num">06</span>
+            <h3>Monitor</h3>
+            <p>Watch it in production, with humans in the loop where compliance needs them.</p>
+          </li>
+        </ol>
 
+        <div class="cap-grid" data-reveal>
+          <article class="cap">
+            <span class="cap-num">01</span>
+            <h3>GenAI &amp; LLM Systems</h3>
+            <p>RAG pipelines, copilots and multi-step agents, with evaluation built in so answers stay grounded and auditable.</p>
+            <ul class="chips" aria-label="Tools">
+              <li>RAG</li><li>LangChain</li><li>LangGraph</li><li>MCP</li><li>AI Agents &amp; Copilots</li>
+              <li>Prompt Engineering</li><li>LLM Evaluation</li><li>Hugging Face</li><li>Local LLMs</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <span class="cap-num">02</span>
+            <h3>Retrieval &amp; Model Engineering</h3>
+            <p>The layer under the LLM: chunking, embeddings, hybrid search and light fine-tuning, tuned for answer quality and cost per query.</p>
+            <ul class="chips" aria-label="Tools">
+              <li>ChromaDB</li><li>Vector Databases</li><li>Embedding Models</li><li>Semantic Chunking</li>
+              <li>Hybrid Search</li><li>LoRA</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <span class="cap-num">03</span>
+            <h3>Backend, Cloud &amp; MLOps</h3>
+            <p>Python services and APIs, containerised, deployed on AWS and shipped through CI/CD.</p>
+            <ul class="chips" aria-label="Tools">
+              <li>Python</li><li>SQL</li><li>FastAPI</li><li>REST APIs</li><li>Docker</li>
+              <li>AWS EC2</li><li>AWS SageMaker</li><li>CI/CD</li><li>Git</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <span class="cap-num">04</span>
+            <h3>Data Engineering &amp; BI</h3>
+            <p>Pipelines, migrations and reporting with lineage, schema integrity and role-level security.</p>
+            <ul class="chips" aria-label="Tools">
+              <li>Azure ETL Pipelines</li><li>SSIS</li><li>Microsoft Fabric</li><li>Data Governance</li>
+              <li>Power BI</li><li>Tableau</li><li>Plotly</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <span class="cap-num">05</span>
+            <h3>Applied Machine Learning</h3>
+            <p>Predictive and vision models with explainability, from feature engineering to A/B tests and forecasts.</p>
+            <ul class="chips" aria-label="Tools">
+              <li>Scikit-learn</li><li>Predictive Modelling</li><li>Feature Engineering</li><li>SHAP</li>
+              <li>A/B Testing</li><li>YOLOv8</li><li>Pandas</li><li>NumPy</li><li>Polars</li>
+            </ul>
+          </article>
+          <article class="cap">
+            <span class="cap-num">06</span>
+            <h3>Enterprise AI Platforms</h3>
+            <p>AI inside the tools enterprises already use: Microsoft's AI and low-code stack, Teams and Dynamics 365.</p>
+            <ul class="chips" aria-label="Tools">
+              <li>Azure AI Foundry</li><li>Copilot Studio</li><li>Power Platform</li><li>Dynamics 365 CRM</li>
+              <li>Microsoft Teams</li>
+            </ul>
+          </article>
+        </div>
 
-
-
-
-
-
-    <!-- About -->
-
-    <section id="about">
-        
-        <div class="about-card">
-            <img src="resource/profile_picture.png" alt="Chakshu Grover" class="about-profile-pic">
-
-            <div class="about-info">
-                <h1 class="about-name">Chakshu Grover</h1>
-                <p class="about-title">Data Scientist • AI Consultant • ML Engineer</p>
-
-                <div class="about-skills">
-                    <span>Machine Learning</span>
-                    <span>Statistical Modeling</span>
-                    <span>LLMs</span>
-                    <span>Computer Vision</span>
-                    <span>Python</span>
-                    <span>Deep Learning</span>
-                    <span>python</span>
-                    <span>Deep Learning</span>
-                </div>
-
-                <p class="about-description">
-                    Passionate about transforming data into actionable insights. I build end-to-end ML systems that power real-world decisions across finance, travel, and e-commerce.
-                </p>
-
-                <div class="about-buttons">
-                    <a href="#projects" class="about-btn about-btn-primary"    onclick="scrollToSection('project')">View Projects</a>
-                    <a href="resume.pdf" class="about-btn about-btn-secondary" onclick="scrollToSection('resume')">Download Resume</a>
-                </div>
+        <div class="creds">
+          <div class="creds-col" data-reveal>
+            <h3 class="label">Certifications</h3>
+            <ul class="cred-list">
+              <li class="is-featured"><span class="cred-name">Claude Certified Architect — Professional</span><span class="cred-meta">Anthropic · CCAR-P</span></li>
+              <li class="is-featured"><span class="cred-name">Claude Certified Developer — Foundations</span><span class="cred-meta">Anthropic · CCDV-F</span></li>
+              <li><span class="cred-name">Power Platform Functional Consultant</span><span class="cred-meta">Microsoft · PL-200</span></li>
+              <li><span class="cred-name">AWS Academy Graduate — Cloud Foundations</span><span class="cred-meta">AWS Academy</span></li>
+              <li><span class="cred-name">Deep Learning Specialization</span><span class="cred-meta">Coursera</span></li>
+              <li><span class="cred-name">IBM Data Science Specialization</span><span class="cred-meta">Coursera</span></li>
+              <li><span class="cred-name">Google Data Analytics Specialization</span><span class="cred-meta">Coursera</span></li>
+            </ul>
+          </div>
+          <div class="creds-col" data-reveal>
+            <h3 class="label">Education</h3>
+            <div class="edu">
+              <p class="edu-degree">B.Tech, Computer Science &amp; Engineering</p>
+              <p class="edu-school">Graphic Era Hill University</p>
+              <p class="edu-meta">78.9% aggregate</p>
+              <p class="edu-note">Founding member of the university's AI &amp; Research Community.</p>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
+    <!-- ============ 02 Experience ============ -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index"><span>02</span>Experience</p>
+          <h2 id="exp-title">Shipping ML and GenAI for <em>financial services, CRM and manufacturing</em>.</h2>
+          <p class="section-sub">3+ years in consulting teams, owning delivery from architecture to production monitoring.</p>
+        </header>
 
-    <section id="skills">
-        <div>
-            <div class="section-heading">How may i help you?</div>
+        <div class="roles">
+          <!-- Capgemini -->
+          <article class="role">
+            <div class="role-meta" data-reveal>
+              <p class="role-dates">Feb 2024 — Present</p>
+              <h3 class="role-company">Capgemini</h3>
+              <p class="role-title">Senior Analyst, AI &amp; Data</p>
+              <p class="role-summary">GenAI systems, CRM data platforms and credit-risk data for enterprise clients.</p>
+            </div>
+            <ul class="role-items">
+              <li class="item" data-reveal>
+                <h4>LLM candidate-shortlisting system</h4>
+                <div class="metric"><strong>~90%</strong><span>projected cut in screening effort</span></div>
+                <p>Built and piloted a fully automated shortlisting system hosted on AWS EC2. I used the demo to advise director-level leadership on GenAI investment, which shaped later decisions on AI tooling and workflows.</p>
+                <p class="item-stack">LangChain · FastAPI · Streamlit · AWS EC2</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>RAG assistant over CRM data</h4>
+                <div class="metric"><strong>90%</strong><span>groundedness at $0.001 median per query</span></div>
+                <p>Built a RAG chatbot with a custom harness over 200K+ CRM accounts covering 550K customers. It answers questions about account records, meeting transcripts, notes, upcoming schedules and pending action items, and held 90% groundedness on an 80-question evaluation set.</p>
+                <p class="item-stack">RAG · Harness engineering · LLM evaluation</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>Requirements-to-JIRA agent</h4>
+                <p>Orchestrated a multi-step agentic workflow that turns business requirements into draft JIRA tickets. I integrated Power Platform with Azure AI Foundry to put AI directly into enterprise software-delivery workflows.</p>
+                <p class="item-stack">LangChain · LangGraph · Azure AI Foundry · Power Platform</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>CRM migration, as team lead</h4>
+                <div class="metric"><strong>700K+</strong><span>records migrated on time</span></div>
+                <p>Led a full-scale migration from a third-party CRM to Dynamics 365 under a €2.5M non-delivery penalty clause. We delivered on schedule with full schema integrity, and the firm kept the €2.5M contract.</p>
+                <p class="item-stack">SSIS · Kingsway ETL · Dynamics 365 CRM</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>Data architecture &amp; Microsoft Fabric</h4>
+                <div class="metric"><strong>$650</strong><span>saved per month in cloud data cost</span></div>
+                <p>Re-engineered CRM data pipelines, fixed schema inconsistencies and reduced the lineage footprint. I pitched and led the team's move to Microsoft Fabric for its financial-data practice, and shipped a Power BI dashboard with role-level security and governance controls across the pipeline.</p>
+                <p class="item-stack">Microsoft Fabric · Power BI · Data governance</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>Credit-risk data pipelines</h4>
+                <div class="metric"><strong>+12%</strong><span>usable training data</span></div>
+                <p>Built loan-data ingestion and preprocessing pipelines, and led collaboration across business units on a Credit Risk module enhancement.</p>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Insignia -->
+          <article class="role">
+            <div class="role-meta" data-reveal>
+              <p class="role-dates">Jun 2023 — Feb 2024</p>
+              <h3 class="role-company">Insignia Consultancy Services</h3>
+              <p class="role-title">Junior Data Scientist</p>
+              <p class="role-summary">AI backends, enterprise chatbots and sales analytics.</p>
+            </div>
+            <ul class="role-items">
+              <li class="item" data-reveal>
+                <h4>KYC document-processing pipeline</h4>
+                <div class="metric"><strong>~7×</strong><span>throughput, 700 → 5,000 docs/day</span></div>
+                <p>Automated a fintech KYC pipeline with YOLOv8 and Flask APIs, then deployed and scaled it on AWS EC2 at ~90% field-level extraction accuracy.</p>
+                <p class="item-stack">YOLOv8 · Flask · AWS EC2</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>Compliance-reporting AI agent</h4>
+                <div class="metric"><strong>1,500+</strong><span>employees using it</span></div>
+                <p>Built an anonymous whistleblower-reporting agent in Microsoft Copilot Studio, integrated with Teams. It collects incident details and raises cases automatically.</p>
+                <p class="item-stack">Copilot Studio · Microsoft Teams</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>Seasonality forecasting</h4>
+                <p>Modelled seasonality across multi-year Shopify sales data to guide inventory planning.</p>
+                <p class="item-stack">Time-series forecasting</p>
+              </li>
+              <li class="item" data-reveal>
+                <h4>Sales analytics dashboard</h4>
+                <p>Built a Tableau dashboard that gave stakeholders a clear view of Shopify sales trends and revenue growth.</p>
+                <p class="item-stack">Tableau</p>
+              </li>
+            </ul>
+          </article>
         </div>
-
-        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
     </section>
 
+    <!-- ============ 03 Projects ============ -->
+    <section class="section" id="projects" aria-labelledby="proj-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index"><span>03</span>Projects</p>
+          <h2 id="proj-title">Selected work, <em>measured by outcomes</em>.</h2>
+          <p class="section-sub">Production systems from client work, plus independent builds and research.</p>
+        </header>
 
+        <div class="proj-grid">
+          <!-- RAG CRM -->
+          <article class="proj proj-wide" data-reveal>
+            <div class="proj-main">
+              <div class="proj-top"><span class="proj-kind">RAG · Harness engineering</span><span class="proj-where">Capgemini</span></div>
+              <p class="proj-metric"><strong>90%</strong><span>groundedness on an 80-question eval set, at $0.001 median cost per query</span></p>
+              <h3>RAG Assistant for 200K+ CRM Accounts</h3>
+              <p class="proj-desc">Teams ask plain-language questions and get answers drawn from account records, meeting transcripts, notes, upcoming schedules and pending action items, across CRM data for 550K customers.</p>
+            </div>
+            <div class="proj-aside">
+              <p class="flow-label">Pipeline</p>
+              <ol class="flow">
+                <li><span>Question</span></li>
+                <li><span>Custom harness</span></li>
+                <li><span>Retrieve records, transcripts, notes</span></li>
+                <li><span>Grounded answer</span></li>
+              </ol>
+              <ul class="tags"><li>RAG</li><li>LLM Evaluation</li><li>Harness engineering</li></ul>
+            </div>
+          </article>
 
-    <section id="projects">
-        <h2 class="section-heading">My Projects</h2>
+          <!-- KYC -->
+          <article class="proj" data-reveal>
+            <div class="proj-main">
+              <div class="proj-top"><span class="proj-kind">Computer vision · AI backend</span><span class="proj-where">Insignia</span></div>
+              <p class="proj-metric"><strong>700 → 5,000</strong><span>documents per day at ~90% field-level accuracy</span></p>
+              <h3>KYC Document Intelligence</h3>
+              <p class="proj-desc">An automated KYC pipeline for a fintech client that detects and extracts fields from customer documents, served through Flask APIs and scaled on AWS EC2.</p>
+            </div>
+            <div class="proj-aside">
+              <ol class="flow">
+                <li><span>KYC document</span></li>
+                <li><span>YOLOv8 detection</span></li>
+                <li><span>Field extraction</span></li>
+                <li><span>Flask API on EC2</span></li>
+              </ol>
+              <ul class="tags"><li>YOLOv8</li><li>Flask</li><li>AWS EC2</li></ul>
+            </div>
+          </article>
 
-        <div id="projects-container"></div>
+          <!-- MCP -->
+          <article class="proj" data-reveal>
+            <div class="proj-main">
+              <div class="proj-top"><span class="proj-kind">MCP · Agentic workflow</span><span class="proj-where">Portfolio</span></div>
+              <p class="proj-metric"><strong>80 h → 30 min</strong><span>of manual research per brief</span></p>
+              <h3>Influencer Discovery with MCP</h3>
+              <p class="proj-desc">AI workflows that use MCP tools to find Instagram influencers matching a query, speeding up marketing research for clients.</p>
+            </div>
+            <div class="proj-aside">
+              <ol class="flow">
+                <li><span>Client brief</span></li>
+                <li><span>MCP tool calls</span></li>
+                <li><span>Instagram search</span></li>
+                <li><span>Influencer shortlist</span></li>
+              </ol>
+              <ul class="tags"><li>MCP</li><li>AI Agents</li><li>Workflow automation</li></ul>
+            </div>
+          </article>
 
+          <!-- BOM -->
+          <article class="proj" data-reveal>
+            <div class="proj-main">
+              <div class="proj-top"><span class="proj-kind">AI architecture · Client-facing</span><span class="proj-where">Automotive</span></div>
+              <p class="proj-metric"><strong>~95%</strong><span>less time spent on inventory analysis</span></p>
+              <h3>Bill-of-Materials Parser &amp; Capacity Dashboard</h3>
+              <p class="proj-desc">An AI parser for Bills of Materials that feeds a production-capacity dashboard. It improved product-line planning for an automotive manufacturer.</p>
+            </div>
+            <div class="proj-aside">
+              <ol class="flow">
+                <li><span>BOM files</span></li>
+                <li><span>AI parser</span></li>
+                <li><span>Structured parts data</span></li>
+                <li><span>Capacity dashboard</span></li>
+              </ol>
+              <ul class="tags"><li>Document parsing</li><li>Dashboards</li><li>Manufacturing</li></ul>
+            </div>
+          </article>
+
+          <!-- Local LLM -->
+          <article class="proj" data-reveal>
+            <div class="proj-main">
+              <div class="proj-top"><span class="proj-kind">Local LLM · Fine-tuning</span><span class="proj-where">Portfolio</span></div>
+              <p class="proj-metric"><strong>Self-hosted</strong><span>LLM inference on AWS EC2</span></p>
+              <h3>Self-Hosted LLM Content Pipeline</h3>
+              <p class="proj-desc">A self-hosted LLM inference service exposed over an HTTP API, called by a separately deployed FastAPI app that runs a multi-stage pipeline for writing LinkedIn posts.</p>
+            </div>
+            <div class="proj-aside">
+              <ol class="flow">
+                <li><span>FastAPI pipeline</span></li>
+                <li><span>HTTP inference API</span></li>
+                <li><span>Local LLM on EC2</span></li>
+                <li><span>LinkedIn post</span></li>
+              </ol>
+              <ul class="tags"><li>Local LLMs</li><li>Fine-tuning</li><li>FastAPI</li><li>AWS EC2</li></ul>
+            </div>
+          </article>
+
+          <!-- Research -->
+          <article class="proj proj-wide proj-research" data-reveal>
+            <div class="proj-main">
+              <div class="proj-top"><span class="proj-kind">Research · Medical imaging</span><span class="proj-where">Patent &amp; publications</span></div>
+              <p class="proj-metric"><strong>1 patent</strong><span>and 2 publications</span></p>
+              <h3>Deep Learning for Chest X-ray Diagnosis</h3>
+              <p class="proj-desc">Research on classifying and localising lung disease in chest X-rays, from COVID-19-induced pneumonia to tuberculosis.</p>
+            </div>
+            <div class="proj-aside">
+              <ul class="pubs">
+                <li><span class="pub-type">Patent</span><span class="pub-title">COVID-19-Induced Pneumonia Classifier and Localizer for Chest X-rays</span></li>
+                <li><span class="pub-type">Publication</span><span class="pub-title">Performance Evaluation of Pre-trained Models on a Tuberculosis Dataset</span></li>
+                <li><span class="pub-type">Publication</span><span class="pub-title">Intelligent System for Identification and Classification of Pneumonia Using Machine Learning</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
+    <!-- ============ 04 Ask Me ============ -->
+    <section class="section" id="ask" aria-labelledby="ask-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-index"><span>04</span>Ask Me</p>
+          <h2 id="ask-title">Questions about my work? <em>Ask away</em>.</h2>
+          <p class="section-sub">An AI assistant answers from my resume. It remembers your last five questions, so follow-ups work.</p>
+        </header>
 
+        <div class="ask-layout">
+          <aside class="ask-notes" data-reveal>
+            <dl>
+              <div><dt>Knows</dt><dd>My experience, projects, skills, certifications and education.</dd></div>
+              <div><dt>Remembers</dt><dd>Your last 5 questions and answers in this chat.</dd></div>
+              <div><dt>Doesn't know</dt><dd>Anything that isn't on my resume. For that, email me.</dd></div>
+            </dl>
+          </aside>
 
+          <!-- The chat calls Groq directly when chat-config.js has a groqApiKey (testing only).
+               Otherwise it uses data-endpoint = URL of the deployed Cloudflare Worker in ../ask-worker (e.g. https://ask-chakshu.<you>.workers.dev) -->
+          <div class="chat" data-reveal data-endpoint="">
+            <div class="chat-head">
+              <div class="chat-id">
+                <span class="chat-avatar" aria-hidden="true">CG</span>
+                <div>
+                  <p class="chat-name">Chakshu's assistant</p>
+                  <p class="chat-status">AI · answers from my resume</p>
+                </div>
+              </div>
+              <button class="chat-clear" type="button">Clear chat</button>
+            </div>
 
+            <div class="chat-log" role="log" aria-live="polite" aria-label="Conversation">
+              <div class="msg msg-bot"><p>Hi! Ask me anything about Chakshu's experience, projects, skills or certifications.</p></div>
+            </div>
 
+            <div class="chat-suggest" role="group" aria-label="Suggested questions">
+              <button type="button">What has Chakshu built with RAG?</button>
+              <button type="button">Which certifications does he hold?</button>
+              <button type="button">Tell me about the KYC project</button>
+              <button type="button">How can I contact him?</button>
+            </div>
 
+            <form class="chat-form">
+              <label class="sr-only" for="chat-input">Your question</label>
+              <textarea id="chat-input" rows="1" maxlength="500" placeholder="Type your question…" autocomplete="off"></textarea>
+              <button class="chat-send" type="submit" aria-label="Send question">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <p class="chat-foot">AI answers can be wrong. For anything important, <a href="mailto:career.chakshugrover@gmail.com">email me</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <!-- ============ Contact / Footer ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <p class="section-index" data-reveal><span>—</span>Contact</p>
+      <h2 class="contact-title" data-reveal>Have a workflow worth <em>automating</em>?</h2>
+      <p class="contact-sub" data-reveal>Get in touch about applied AI, GenAI systems or a data problem you want measured.</p>
+      <a class="contact-email" href="mailto:career.chakshugrover@gmail.com" data-reveal>
+        career.chakshugrover@gmail.com
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <ul class="contact-links" data-reveal>
+        <li><a href="https://www.linkedin.com/in/chakshugr" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/chakshugrover225" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
 
-
-    <script src="script.js"></script>
-
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Chakshu Grover · Mumbai, India</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 </body>
+</html>
