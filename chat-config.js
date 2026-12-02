@@ -12,7 +12,7 @@
  */
 window.CHAT_CONFIG = {
   // Paste your Groq key (starts with gsk_) between the quotes.
-  groqApiKey: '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',
+  groqApiKey: '',
   model: 'openai/gpt-oss-120b', // llama-3.3-70b-versatile was retired by Groq
 };
 
